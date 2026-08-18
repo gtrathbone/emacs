@@ -32,7 +32,8 @@ ENV CXX=g++-13
 
 # Download and extract Emacs 30.2 source code
 WORKDIR /build
-RUN git clone --depth 1 --branch emacs-31 https://github.com/emacs-mirror/emacs.git
+RUN git clone --depth 1 --branch emacs-31 https://github.com/emacs-mirror/emacs.git && \
+    git clone https://github.com/akermu/emacs-libvterm.git 
 
 # Configure, build, and install Emacs to a local directory
 WORKDIR /build/emacs
@@ -47,8 +48,8 @@ RUN ./autogen.sh \
     && make -j$(nproc) \
     && make install DESTDIR=/ghost
 
-WORKDIR /build
-RUN git clone https://github.com/akermu/emacs-libvterm.git 
+# WORKDIR /build
+# RUN git clone https://github.com/akermu/emacs-libvterm.git 
 WORKDIR /build/emacs-libvterm
 RUN mkdir build && cd build && cmake .. && make
 
@@ -77,6 +78,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gzip \
     ncurses-bin \
     bash \
+    graphviz \
     python3 \
     python3-pip \
     python-is-python3 \

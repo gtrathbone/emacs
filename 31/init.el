@@ -76,11 +76,17 @@
   (setq plantuml-default-exec-mode 'jar)
   (setq plantuml-jar-path "~/.emacs.d/plantuml.jar")
   (add-to-list 'auto-mode-alist '("\\.puml\\'" . plantuml-mode)))
+(use-package google-c-style)
 
 (add-to-list 'load-path "/root/emacs-libvterm")
 (require 'vterm)
 (use-package multi-vterm
   :ensure t)
+
+(add-hook 'java-mode-hook
+          (lambda ()
+            (google-set-c-style)
+            (c-toggle-auto-hungry-state)))
 
 (setq vterm-shell "/bin/bash")
 
